@@ -1,0 +1,7 @@
+{
+  "buildCommand": "python3 prepare_release.py --domain https://australiahomesolutions.vercel.app --output release",
+  "outputDirectory": "release",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ]
+}
