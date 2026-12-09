@@ -202,3 +202,11 @@ const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 const submit = document.querySelector('#enquiry button[type="submit"]');
 if (submit) submit.disabled = false;
+// funding scale: tilts while in view, eases back when out
+if ("IntersectionObserver" in window && !reduced.matches) {
+  const scaleObs = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)),
+    { threshold: 0.55 },
+  );
+  document.querySelectorAll(".balance:not(.split)").forEach((b) => scaleObs.observe(b));
+}

@@ -336,8 +336,36 @@ def page(s):
     srcs = "".join(f'<li><a href="{SRC[k][1]}" rel="noopener" target="_blank">{esc(SRC[k][0])}</a></li>' for k in s["src"] + ["elig"])
     words = s["official"].split()
     face_label = esc(" ".join(words[:3]) + ("…" if len(words) > 3 else ""))
+    v = SERVICES.index(s) % 4
+    cat = esc(CATS[s["cat"]])
+    visual = [f'<div class="cube"><b class="f1">{s["code"]}</b><b class="f2">NDIS</b><b class="f3">{face_label}</b><b class="f4">{cat}</b><b class="f5"></b><b class="f6"></b></div><div class="cube-shadow"></div>',
+        f'<div class="stack"><b style="--z:0">{cat}</b><b style="--z:1">NDIS</b><b style="--z:2">{s["code"]}</b></div>',
+        f'<div class="orbit"><b>{s["code"]}</b><i style="--o:-30px;--t:14s;--ry:0deg"></i><i style="--o:-62px;--t:22s;--ry:24deg"></i><i style="--o:-10px;--t:9s;--ry:-30deg"></i></div>',
+        f'<div class="flip"><div><b><strong>{s["code"]}</strong>NDIS registration group</b><b class="back"><strong>{cat}</strong>{face_label}</b></div></div>'][v]
+    bal = '<div class="balance reveal"><div class="beam"><i></i></div>' if v in (0, 2) else '<div class="balance split reveal">'
+    sec = {
+     "overview": f'''<section id="overview" class="reveal"><h2>{esc(s["why"][0])}</h2><p>{esc(s["why"][1])}</p>
+   <div class="who"><h3>{esc(s.get("who_h", "Who may benefit"))}</h3><p>{esc(s["who"])}</p></div></section>''',
+     "includes": f'''<section id="includes"><h2 class="reveal">{esc(s.get("items_h", "Support may include"))}</h2><ol class="tiles reveal">{tiles}</ol>
+   <p class="fine">Inclusion depends on your NDIS plan, assessed need and current funding rules.</p></section>''',
+     "difference": f'''<section id="difference" class="reveal"><h2>{esc(s["vs_h"])}</h2>
+   <div class="vs"><div class="vs-card a"><small>This service</small><h3>{esc(a_lab)}</h3><p>{esc(a_txt)}</p></div><span class="vs-badge">vs</span>
+   <div class="vs-card b"><small>Not the same as</small><h3>{esc(b_lab)}</h3><p>{esc(b_txt)}</p>{b_link}</div></div>{vs_note}{s.get("extra", "")}</section>''',
+     "funding": f'''<section id="funding"><h2 class="reveal">Access and funding</h2><p class="reveal">{esc(s["fund"])}</p>
+   {bal}
+    <div class="pan yes"><h3>NDIS may fund</h3><ul>{yes}</ul></div><div class="pan no"><h3>Usually not funded</h3><ul>{no}</ul></div></div></section>''',
+     "start": '''<section id="start" class="reveal"><h2>How to get started</h2><ol class="path">
+   <li><b>1</b><h3>Check your plan</h3><p>Look for funding that matches this support, or ask your support coordinator or plan manager.</p></li>
+   <li><b>2</b><h3>Contact us</h3><p>Share your goals and what makes this area of life difficult. Avoid sending sensitive health details online.</p></li>
+   <li><b>3</b><h3>Agree the details</h3><p>Discuss what support involves, how it is delivered and any costs not covered by the NDIS.</p></li>
+   <li><b>4</b><h3>Review together</h3><p>Check regularly that the support still matches your goals and plan.</p></li></ol></section>'''}
+    order = [["overview", "includes", "difference", "funding", "start"], ["overview", "funding", "includes", "start", "difference"],
+             ["overview", "difference", "includes", "funding", "start"], ["overview", "start", "includes", "difference", "funding"]][v]
+    names = {"overview": "Overview", "includes": "What it may include", "difference": "How it differs", "funding": "Funding", "start": "Getting started"}
+    toc = "".join(f'<li><a href="#{k}">{names[k]}</a></li>' for k in order)
+    body = "\n  ".join(sec[k] for k in order)
     return head(title, s["desc"], graph) + f'''
-<body class="svc-page">{header("../", "services")}
+<body class="svc-page sv{v}">{header("../", "services")}
 <main id="main">
 <section class="svc-hero shell">
  <div class="reveal">
@@ -347,28 +375,14 @@ def page(s):
   <div class="answer"><span class="answer-tag">Quick answer</span><p>{esc(s["intro"])}</p></div>
   <div class="actions"><a class="btn" href="../contact.html">Talk to our team ↗</a><a class="textlink" href="#faqs">Read the FAQs →</a></div>
  </div>
- <div class="cube-stage reveal" aria-hidden="true"><div class="cube"><b class="f1">{s["code"]}</b><b class="f2">NDIS</b><b class="f3">{face_label}</b><b class="f4">{esc(CATS[s["cat"]])}</b><b class="f5"></b><b class="f6"></b></div><div class="cube-shadow"></div>
+ <div class="cube-stage reveal" aria-hidden="true">{visual}
   <p class="reviewed-badge">Last reviewed<br /><strong>{REVIEWED}</strong></p></div>
 </section>
 <div class="svc-layout shell">
  <aside class="toc" aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><ol>
-  <li><a href="#overview">Overview</a></li><li><a href="#includes">What it may include</a></li><li><a href="#difference">How it differs</a></li><li><a href="#funding">Funding</a></li><li><a href="#start">Getting started</a></li><li><a href="#faqs">FAQs</a></li><li><a href="#related">Related services</a></li></ol></aside>
+  {toc}<li><a href="#faqs">FAQs</a></li><li><a href="#related">Related services</a></li></ol></aside>
  <article class="svc-body">
-  <section id="overview" class="reveal"><h2>{esc(s["why"][0])}</h2><p>{esc(s["why"][1])}</p>
-   <div class="who"><h3>{esc(s.get("who_h", "Who may benefit"))}</h3><p>{esc(s["who"])}</p></div></section>
-  <section id="includes"><h2 class="reveal">{esc(s.get("items_h", "Support may include"))}</h2><ol class="tiles reveal">{tiles}</ol>
-   <p class="fine">Inclusion depends on your NDIS plan, assessed need and current funding rules.</p></section>
-  <section id="difference" class="reveal"><h2>{esc(s["vs_h"])}</h2>
-   <div class="vs"><div class="vs-card a"><small>This service</small><h3>{esc(a_lab)}</h3><p>{esc(a_txt)}</p></div><span class="vs-badge">vs</span>
-   <div class="vs-card b"><small>Not the same as</small><h3>{esc(b_lab)}</h3><p>{esc(b_txt)}</p>{b_link}</div></div>{vs_note}{s.get("extra", "")}</section>
-  <section id="funding"><h2 class="reveal">Access and funding</h2><p class="reveal">{esc(s["fund"])}</p>
-   <div class="balance reveal"><div class="beam"><i></i></div>
-    <div class="pan yes"><h3>NDIS may fund</h3><ul>{yes}</ul></div><div class="pan no"><h3>Usually not funded</h3><ul>{no}</ul></div></div></section>
-  <section id="start" class="reveal"><h2>How to get started</h2><ol class="path">
-   <li><b>1</b><h3>Check your plan</h3><p>Look for funding that matches this support, or ask your support coordinator or plan manager.</p></li>
-   <li><b>2</b><h3>Contact us</h3><p>Share your goals and what makes this area of life difficult. Avoid sending sensitive health details online.</p></li>
-   <li><b>3</b><h3>Agree the details</h3><p>Discuss what support involves, how it is delivered and any costs not covered by the NDIS.</p></li>
-   <li><b>4</b><h3>Review together</h3><p>Check regularly that the support still matches your goals and plan.</p></li></ol></section>
+  {body}
   <section id="faqs" class="faq reveal"><h2>Frequently asked questions</h2>{faqs}</section>
   <section id="related"><h2 class="reveal">Related services</h2><div class="rel-grid reveal">{rel}</div></section>
   <section class="sources reveal" aria-labelledby="src-h"><h2 id="src-h">Official sources</h2><ul>{srcs}</ul>
