@@ -287,14 +287,14 @@ BY = {s["code"]: s for s in SERVICES}
 FONTS = '<link href="https://fonts.googleapis.com" rel="preconnect" /><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" /><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@1,500;1,600&amp;display=swap" rel="stylesheet" />'
 HEADER = '''<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
 <header class="header"><div class="nav shell"><a aria-label="Australia Home Solution home" class="brand" href="{p}index.html"><img alt="Australia Home Solution logo" decoding="async" height="140" src="{p}assets/logo.png" width="140" /><span>Australia Home<br />Solution</span></a><button aria-controls="links" aria-expanded="false" class="menu">Menu ☰</button>
-<nav aria-label="Main navigation" id="links"><a href="{p}index.html">Home</a><a href="{p}about.html"{c_about}>About</a><div class="services-nav"><a href="{p}services/index.html"{c_services}>Services</a></div><a href="{p}homes.html"{c_homes}>Our homes</a><a href="{p}contact.html#faq">FAQs</a><a class="btn" href="{p}contact.html"{c_contact}>Enquire now ↗</a></nav></div></header>'''
+<nav aria-label="Main navigation" id="links"><a href="{p}index.html">Home</a><a href="{p}about.html"{c_about}>About</a><div class="services-nav"><a href="{p}services/index.html"{c_services}>Services</a></div><a href="{p}accessible-homes.html"{c_homes}>Our homes</a><a href="{p}contact.html#faq">FAQs</a><a class="btn" href="{p}contact.html"{c_contact}>Enquire now ↗</a></nav></div></header>'''
 
 
 def header(p, cur):
     d = {"c_" + k: (' aria-current="page"' if k == cur else "") for k in ("about", "services", "homes", "contact")}
     return HEADER.format(p=p, **d)
 FOOTER = '''<footer class="dark"><div class="shell foot"><a class="brand" href="{p}index.html"><img alt="Australia Home Solution logo" decoding="async" height="140" loading="lazy" src="{p}assets/logo.png" width="140" /><span>Australia Home Solution</span></a>
-<div><a href="{p}services/index.html">Services</a><a href="{p}homes.html">Our homes</a><a href="{p}contact.html">Enquiries</a><a href="{p}services/accessible-construction.html">Construction guide</a><a href="{p}privacy.html">Privacy</a><a href="{p}accessibility.html">Accessibility</a></div><small>© <span id="year">2026</span> Australia Home Solution.</small></div></footer>'''
+<div><a href="{p}services/index.html">Services</a><a href="{p}accessible-homes.html">Our homes</a><a href="{p}contact.html">Enquiries</a><a href="{p}services/accessible-construction.html">Construction guide</a><a href="{p}privacy.html">Privacy</a><a href="{p}accessibility.html">Accessibility</a></div><small>© <span id="year">2026</span> Australia Home Solution.</small></div></footer>'''
 ORG = {"@type": "Organization", "@id": "#organisation", "name": "Australia Home Solution", "logo": "assets/logo.png"}
 
 
@@ -425,7 +425,7 @@ from urllib.parse import quote
 MAIN = {
  "about": ("AboutPage", "About Us | Australia Home Solution", "Australia Home Solution brings together NDIS supports and accessible building services to create safe, comfortable and accessible homes.",
            ("About", "us."), "We work with individuals, families and support providers to explore housing and construction solutions that support everyday independence.", ["about", "why", "process"]),
- "homes": ("CollectionPage", "Accessible Living Options | Australia Home Solution", "Explore NDIS home and living supports and accessible construction options, and see how thoughtful design supports everyday independence.",
+ "accessible-homes": ("CollectionPage", "Accessible Living Options | Australia Home Solution", "Explore NDIS home and living supports and accessible construction options, and see how thoughtful design supports everyday independence.",
            ("Our", "homes."), "Explore home and living supports and accessible construction options, and see how each room is designed around everyday living.", ["homes", "experience", "resources"]),
  "contact": ("ContactPage", "Contact & Enquiries | Australia Home Solution", "Enquire about NDIS supports, accessible construction or a participant referral, and find answers to common questions.",
            ("Get in", "touch."), "Whether you are exploring NDIS supports, planning accessible construction or supporting a participant, start with a conversation.", ["referral", "contact", "faq"]),
@@ -436,7 +436,7 @@ EXTRA = {
 <h2>Who we work with</h2><ul><li>NDIS participants exploring daily living, community and skill-building supports.</li><li>Families and carers planning a move, a transition or changes to the home.</li><li>Support coordinators and plan managers looking for clear service information.</li><li>Home owners planning accessible new builds, renovations or modifications.</li></ul>
 <h2>What guides our work</h2><p>We use plain language, avoid promising funding outcomes and point to official NDIS sources so people can check information for themselves. Every service page is reviewed regularly against current NDIS guidance.</p>
 <p><a class="textlink" href="services/index.html">Explore our 13 NDIS services →</a></p></section>''',
- "homes": '''<section class="section shell article-page reveal"><h2>What makes a home accessible?</h2>
+ "accessible-homes": '''<section class="section shell article-page reveal"><h2>What makes a home accessible?</h2>
 <p>An accessible home lets people move, rest, cook, bathe and socialise safely and with as much independence as possible. Common features include step-free entries, wider doorways, open circulation space, accessible bathrooms, reachable storage and good lighting.</p>
 <h2>Supports that can help at home</h2><ul><li><a href="services/ndis-home-modifications.html">Home modifications</a> for disability-related access and safety changes.</li><li><a href="services/ndis-accommodation-tenancy-assistance.html">Accommodation and tenancy assistance</a> to find and keep a suitable home.</li><li><a href="services/ndis-shared-living-daily-support.html">Shared living daily support</a> for everyday tasks in group arrangements.</li><li><a href="services/ndis-household-tasks.html">Household tasks</a> such as cleaning and laundry.</li></ul>
 <h2>Planning a build or renovation</h2><p>Start with how you use each room, measure equipment, and get professional advice before work begins. Our <a href="services/accessible-construction.html">accessible construction guide</a> covers new builds, renovations and a project checklist.</p></section>''',
@@ -446,7 +446,7 @@ def faq_ld(html):
     return [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}] if qa else []
 
 
-ANCH = {"about": "about.html", "homes": "homes.html", "contact": "contact.html", "faq": "contact.html#faq", "services": "services/index.html"}
+ANCH = {"about": "about.html", "homes": "accessible-homes.html", "contact": "contact.html", "faq": "contact.html#faq", "services": "services/index.html"}
 src = (ROOT / "index.html").read_text(encoding="utf-8")
 secs = {}
 for m in re.finditer(r"<section\b([^>]*)>.*?</section>", src, re.S):
@@ -460,7 +460,7 @@ for name, (ptype, title, desc, h1, lead, ids) in MAIN.items():
     graph = [ORG, {"@type": ptype, "@id": "#webpage", "name": title.split(" | ")[0], "description": desc, "dateModified": REVIEWED_ISO, "publisher": {"@id": "#organisation"}},
              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "index.html"}, {"@type": "ListItem", "position": 2, "name": h1[0] + " " + h1[1].rstrip("."), "item": name + ".html"}]}] + faq_ld(body)
     (ROOT / (name + ".html")).write_text(head(title, desc, graph, "") + f'''
-<body class="main-page">{header("", name)}
+<body class="main-page">{header("", name.replace("accessible-", ""))}
 <main id="main"><section class="page-hero shell reveal"><div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href="index.html">Home</a></li><li aria-current="page">{esc(h1[0])} {esc(h1[1].rstrip("."))}</li></ol></nav>
 <h1>{esc(h1[0])} <em>{esc(h1[1])}</em></h1><p class="lead">{esc(lead)}</p></section>

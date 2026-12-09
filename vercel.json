@@ -3,6 +3,7 @@
   "outputDirectory": "release",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/homes(.html)?", "destination": "/accessible-homes", "permanent": true },
     { "source": "/index", "destination": "/", "permanent": true },
     {
       "source": "/services.html",
