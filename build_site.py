@@ -186,7 +186,7 @@ SERVICES = [
 
  dict(code="0117", slug="ndis-life-skills-development", short="Life Skills Development", cat="skills",
   official="Development of daily living and life skills", h1=("NDIS Life Skills", "Development"),
-  title="NDIS Life Skills & Daily Living Development", kw="NDIS life skills",
+  title="NDIS Life Skills Development", kw="NDIS life skills",
   desc="Build practical everyday skills for greater independence, including cooking, budgeting, routines, transport skills and community living.",
   intro="Life-skills support helps you learn and practise practical skills for everyday living so you can increase independence, confidence and participation over time. Good capacity-building support works alongside you, at your pace, rather than simply completing tasks for you.",
   why=("Learn by doing", "Good capacity-building support does not simply complete tasks for you. It works alongside you to practise skills in real situations at a pace that suits you."),
@@ -243,7 +243,7 @@ SERVICES = [
 
  dict(code="0128", slug="ndis-therapeutic-supports", short="Therapeutic Supports", cat="therapy",
   official="Therapeutic supports", h1=("NDIS Therapeutic", "Supports"),
-  title="NDIS Therapeutic & Allied Health Supports", kw="NDIS therapeutic supports",
+  title="NDIS Therapeutic Supports", kw="NDIS therapeutic supports",
   desc="Access evidence-based therapeutic supports focused on functional capacity, everyday skills, independence and disability-related goals.",
   intro="NDIS therapeutic supports are evidence-based allied-health services designed to improve or maintain functional capacity, everyday skills and independence related to disability. They must be delivered by appropriately qualified professionals and are not the same as general support work or mainstream medical treatment.",
   why=("Therapy focused on everyday function", "Depending on assessed needs and available professionals, NDIS therapy can involve disciplines such as occupational therapy, physiotherapy, speech pathology, psychology, social work, developmental education, counselling and other recognised therapeutic supports."),
@@ -313,6 +313,8 @@ def head(title, desc, graph, p="../"):
 def page(s):
     url = s["slug"] + ".html"
     title = f'{s["title"]} | Australia Home Solution'
+    if len(title) > 60:  # keep under Google's ~60-character display limit
+        title = s["title"]
     graph = [ORG,
         {"@type": "WebPage", "@id": "#webpage", "name": s["title"], "description": s["desc"], "dateModified": REVIEWED_ISO, "inLanguage": "en-AU",
          "about": {"@id": "#service"}, "publisher": {"@id": "#organisation"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer"]}},
@@ -402,6 +404,9 @@ def hub():
 </section>
 <section class="section shell" id="all-services"><div class="section-head reveal"><h2>Find the right <em>support.</em></h2><p>Filter by area of life. Each page answers the most common questions participants, families and support coordinators ask.</p></div>
  <div class="filters reveal" role="group" aria-label="Filter services">{filters}</div><ul class="hub-grid reveal">{cards}</ul>
+ <div class="hub-guide reveal"><h2>How to choose the right <em>support.</em></h2>
+ <ol class="tiles"><li style="--i:0"><span>01</span>Start with your goal: what do you want to do more easily or more independently?</li><li style="--i:1"><span>02</span>Check your NDIS plan for funding that matches the type of support, core or capacity building.</li><li style="--i:2"><span>03</span>Read the "how it differs" section on each page so you do not confuse related supports.</li><li style="--i:3"><span>04</span>Ask us about availability, how support is delivered and any costs not covered by the NDIS.</li></ol>
+ <p>Each guide begins with a short answer, then explains what support may include, what the NDIS usually does not fund, common questions and links to official NDIS sources. Core supports help with everyday activities, such as personal care, household tasks and community access. Capacity-building supports help you develop skills and independence over time, such as life skills, employment support and therapy. Home modifications change the physical home itself.</p></div>
  <div class="notice reveal"><h2>Shared living and SIL are different</h2><p>Supported Independent Living (SIL) funds support workers who help with daily life in the home. Since 1 July 2026, SIL has its own registration group (0138), separate from shared-living daily support (0115).</p>
  <p>To apply for the NDIS, a person generally must be aged 0–64 at application, meet residency requirements and meet the disability or early-intervention requirements. <a class="textlink" href="{SRC["elig"][1]}" rel="noopener" target="_blank">Check NDIS eligibility ↗</a></p></div>
 </section>
@@ -420,11 +425,27 @@ from urllib.parse import quote
 MAIN = {
  "about": ("AboutPage", "About Us | Australia Home Solution", "Australia Home Solution brings together NDIS supports and accessible building services to create safe, comfortable and accessible homes.",
            ("About", "us."), "We work with individuals, families and support providers to explore housing and construction solutions that support everyday independence.", ["about", "why", "process"]),
- "homes": ("CollectionPage", "Our Homes: Accessible Living Options | Australia Home Solution", "Explore NDIS home and living supports and accessible construction options, and see how thoughtful design supports everyday independence.",
+ "homes": ("CollectionPage", "Accessible Living Options | Australia Home Solution", "Explore NDIS home and living supports and accessible construction options, and see how thoughtful design supports everyday independence.",
            ("Our", "homes."), "Explore home and living supports and accessible construction options, and see how each room is designed around everyday living.", ["homes", "experience", "resources"]),
  "contact": ("ContactPage", "Contact & Enquiries | Australia Home Solution", "Enquire about NDIS supports, accessible construction or a participant referral, and find answers to common questions.",
            ("Get in", "touch."), "Whether you are exploring NDIS supports, planning accessible construction or supporting a participant, start with a conversation.", ["referral", "contact", "faq"]),
 }
+EXTRA = {
+ "about": '''<section class="section shell article-page reveal"><h2>Our approach</h2>
+<p>Australia Home Solution supports NDIS participants, families and support coordinators with clear information and practical help. We start by listening to each person's goals, routines and the barriers they face at home and in the community, then explain which supports may fit and what the NDIS usually does and does not fund.</p>
+<h2>Who we work with</h2><ul><li>NDIS participants exploring daily living, community and skill-building supports.</li><li>Families and carers planning a move, a transition or changes to the home.</li><li>Support coordinators and plan managers looking for clear service information.</li><li>Home owners planning accessible new builds, renovations or modifications.</li></ul>
+<h2>What guides our work</h2><p>We use plain language, avoid promising funding outcomes and point to official NDIS sources so people can check information for themselves. Every service page is reviewed regularly against current NDIS guidance.</p>
+<p><a class="textlink" href="services/index.html">Explore our 13 NDIS services →</a></p></section>''',
+ "homes": '''<section class="section shell article-page reveal"><h2>What makes a home accessible?</h2>
+<p>An accessible home lets people move, rest, cook, bathe and socialise safely and with as much independence as possible. Common features include step-free entries, wider doorways, open circulation space, accessible bathrooms, reachable storage and good lighting.</p>
+<h2>Supports that can help at home</h2><ul><li><a href="services/ndis-home-modifications.html">Home modifications</a> for disability-related access and safety changes.</li><li><a href="services/ndis-accommodation-tenancy-assistance.html">Accommodation and tenancy assistance</a> to find and keep a suitable home.</li><li><a href="services/ndis-shared-living-daily-support.html">Shared living daily support</a> for everyday tasks in group arrangements.</li><li><a href="services/ndis-household-tasks.html">Household tasks</a> such as cleaning and laundry.</li></ul>
+<h2>Planning a build or renovation</h2><p>Start with how you use each room, measure equipment, and get professional advice before work begins. Our <a href="services/accessible-construction.html">accessible construction guide</a> covers new builds, renovations and a project checklist.</p></section>''',
+}
+def faq_ld(html):
+    qa = [(re.sub(r"<[^>]+>|\\s+", " ", q).strip(), re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", "", a)).strip()) for q, a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", html, re.S)]
+    return [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}] if qa else []
+
+
 ANCH = {"about": "about.html", "homes": "homes.html", "contact": "contact.html", "faq": "contact.html#faq", "services": "services/index.html"}
 src = (ROOT / "index.html").read_text(encoding="utf-8")
 secs = {}
@@ -432,12 +453,12 @@ for m in re.finditer(r"<section\b([^>]*)>.*?</section>", src, re.S):
     sid = re.search(r'id="([^"]+)"', m.group(1))
     secs[sid.group(1) if sid else ("referral" if "referral" in m.group(1) else "process")] = m.group(0)
 for name, (ptype, title, desc, h1, lead, ids) in MAIN.items():
-    body = "\n".join(secs[i] for i in ids)
+    body = "\n".join(secs[i] for i in ids) + EXTRA.get(name, "")
     if "contact" not in ids:
         body = re.sub(r'data-interest="([^"]+)"(\s+)href="#contact"', lambda m: f'data-interest="{m.group(1)}"{m.group(2)}href="contact.html?interest={quote(m.group(1))}"', body)
     body = re.sub(r'href="#([\w-]+)"', lambda m: m.group(0) if m.group(1) in ids else f'href="{ANCH.get(m.group(1), "index.html#" + m.group(1))}"', body)
     graph = [ORG, {"@type": ptype, "@id": "#webpage", "name": title.split(" | ")[0], "description": desc, "dateModified": REVIEWED_ISO, "publisher": {"@id": "#organisation"}},
-             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "index.html"}, {"@type": "ListItem", "position": 2, "name": h1[0] + " " + h1[1].rstrip("."), "item": name + ".html"}]}]
+             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "index.html"}, {"@type": "ListItem", "position": 2, "name": h1[0] + " " + h1[1].rstrip("."), "item": name + ".html"}]}] + faq_ld(body)
     (ROOT / (name + ".html")).write_text(head(title, desc, graph, "") + f'''
 <body class="main-page">{header("", name)}
 <main id="main"><section class="page-hero shell reveal"><div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>

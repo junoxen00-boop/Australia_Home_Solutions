@@ -2,7 +2,7 @@
 import argparse, json, posixpath, re, shutil
 from pathlib import Path
 from urllib.parse import urlsplit
-from html import escape
+from html import escape 
 from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--domain',required=True,help='Verified HTTPS origin, e.g. https://your-domain.com.au')

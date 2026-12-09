@@ -6,10 +6,15 @@ const servicesNav = nav.querySelector(".services-nav");
 const serviceLinks = document.createElement("ul");
 serviceLinks.className = "service-dropdown";
 // "" or "../" locally; "/" on the release build, which uses clean URLs without .html.
-const siteBase = (document.querySelector('script[src$="app.js"]')?.getAttribute("src") || "app.js").replace("app.js", "");
+const siteBase = (
+  document.querySelector('script[src$="app.js"]')?.getAttribute("src") ||
+  "app.js"
+).replace("app.js", "");
 const ext = siteBase.startsWith("/") ? "" : ".html";
 document
-  .querySelectorAll(".service-list li, .property, .steps article, .principles > div, .hub-card a")
+  .querySelectorAll(
+    ".service-list li, .property, .steps article, .principles > div, .hub-card a",
+  )
   .forEach((el) => el.setAttribute("data-tilt", ""));
 [
   ["ndis-accommodation-tenancy-assistance", "Accommodation & Tenancy"],
@@ -19,7 +24,10 @@ document
   ["ndis-travel-transport-assistance", "Travel & Transport"],
   ["ndis-home-modifications", "Home Modifications"],
   ["ndis-shared-living-daily-support", "Shared Living Daily Support"],
-  ["ndis-innovative-community-participation", "Innovative Community Participation"],
+  [
+    "ndis-innovative-community-participation",
+    "Innovative Community Participation",
+  ],
   ["ndis-life-skills-development", "Life Skills Development"],
   ["ndis-household-tasks", "Household Tasks"],
   ["ndis-social-community-participation", "Social & Community Participation"],
@@ -30,7 +38,8 @@ document
   const link = document.createElement("a");
   link.href = siteBase + "services/" + slug + ext;
   link.textContent = name;
-  if (location.pathname.replace(/\.html$/, "").endsWith("/services/" + slug)) link.setAttribute("aria-current", "page");
+  if (location.pathname.replace(/\.html$/, "").endsWith("/services/" + slug))
+    link.setAttribute("aria-current", "page");
   item.append(link);
   serviceLinks.append(item);
 });
@@ -61,8 +70,12 @@ if (tocLinks.length && "IntersectionObserver" in window) {
   });
 }
 servicesNav.append(serviceLinks);
-servicesNav.addEventListener("pointerenter", () => servicesNav.classList.remove("dismissed"));
-servicesNav.addEventListener("focusin", () => servicesNav.classList.remove("dismissed"));
+servicesNav.addEventListener("pointerenter", () =>
+  servicesNav.classList.remove("dismissed"),
+);
+servicesNav.addEventListener("focusin", () =>
+  servicesNav.classList.remove("dismissed"),
+);
 function closeMenu() {
   menu.setAttribute("aria-expanded", "false");
   nav.classList.remove("open");
@@ -77,7 +90,8 @@ nav
   .forEach((a) => a.addEventListener("click", closeMenu));
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && serviceLinks.getClientRects().length) {
-    if (servicesNav.contains(document.activeElement)) servicesNav.querySelector("a").focus();
+    if (servicesNav.contains(document.activeElement))
+      servicesNav.querySelector("a").focus();
     servicesNav.classList.add("dismissed");
     return;
   }
