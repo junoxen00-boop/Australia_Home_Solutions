@@ -2,6 +2,67 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const menu = document.querySelector(".menu"),
   nav = document.querySelector("#links");
+const servicesNav = nav.querySelector(".services-nav");
+const serviceLinks = document.createElement("ul");
+serviceLinks.className = "service-dropdown";
+// "" or "../" locally; "/" on the release build, which uses clean URLs without .html.
+const siteBase = (document.querySelector('script[src$="app.js"]')?.getAttribute("src") || "app.js").replace("app.js", "");
+const ext = siteBase.startsWith("/") ? "" : ".html";
+document
+  .querySelectorAll(".service-list li, .property, .steps article, .principles > div, .hub-card a")
+  .forEach((el) => el.setAttribute("data-tilt", ""));
+[
+  ["ndis-accommodation-tenancy-assistance", "Accommodation & Tenancy"],
+  ["ndis-employment-education-support", "Employment & Education"],
+  ["ndis-life-stage-transition-support", "Life Stage & Transition"],
+  ["ndis-daily-personal-activities", "Daily Personal Activities"],
+  ["ndis-travel-transport-assistance", "Travel & Transport"],
+  ["ndis-home-modifications", "Home Modifications"],
+  ["ndis-shared-living-daily-support", "Shared Living Daily Support"],
+  ["ndis-innovative-community-participation", "Innovative Community Participation"],
+  ["ndis-life-skills-development", "Life Skills Development"],
+  ["ndis-household-tasks", "Household Tasks"],
+  ["ndis-social-community-participation", "Social & Community Participation"],
+  ["ndis-therapeutic-supports", "Therapeutic Supports"],
+  ["ndis-group-centre-activities", "Group & Centre Activities"],
+].forEach(([slug, name]) => {
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = siteBase + "services/" + slug + ext;
+  link.textContent = name;
+  if (location.pathname.replace(/\.html$/, "").endsWith("/services/" + slug)) link.setAttribute("aria-current", "page");
+  item.append(link);
+  serviceLinks.append(item);
+});
+const progress = document.querySelector(".progress");
+if (progress) {
+  const setProgress = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener("scroll", setProgress, { passive: true });
+  setProgress();
+}
+const tocLinks = document.querySelectorAll(".toc a");
+if (tocLinks.length && "IntersectionObserver" in window) {
+  const tocObserver = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting)
+          tocLinks.forEach((a) =>
+            a.classList.toggle("active", a.hash === "#" + e.target.id),
+          );
+      }),
+    { rootMargin: "-40% 0px -55% 0px" },
+  );
+  tocLinks.forEach((a) => {
+    const target = document.querySelector(a.hash);
+    if (target) tocObserver.observe(target);
+  });
+}
+servicesNav.append(serviceLinks);
+servicesNav.addEventListener("pointerenter", () => servicesNav.classList.remove("dismissed"));
+servicesNav.addEventListener("focusin", () => servicesNav.classList.remove("dismissed"));
 function closeMenu() {
   menu.setAttribute("aria-expanded", "false");
   nav.classList.remove("open");
@@ -15,6 +76,11 @@ nav
   .querySelectorAll("a")
   .forEach((a) => a.addEventListener("click", closeMenu));
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && serviceLinks.getClientRects().length) {
+    if (servicesNav.contains(document.activeElement)) servicesNav.querySelector("a").focus();
+    servicesNav.classList.add("dismissed");
+    return;
+  }
   if (e.key === "Escape" && nav.classList.contains("open")) {
     closeMenu();
     menu.focus();
@@ -97,7 +163,7 @@ document.querySelectorAll("[data-interest]").forEach((a) =>
     document.querySelector("#interest").value = a.dataset.interest;
   }),
 );
-document.querySelector("#enquiry").addEventListener("submit", (e) => {
+document.querySelector("#enquiry")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const data = new FormData(e.currentTarget);
   const content = [
@@ -115,5 +181,10 @@ document.querySelector("#enquiry").addEventListener("submit", (e) => {
   document.querySelector("#form-status").textContent =
     "Your enquiry draft has been prepared. It has not been sent.";
 });
-document.querySelector("#year").textContent = new Date().getFullYear();
-document.querySelector('#enquiry button[type="submit"]').disabled = false;
+const askedInterest = new URLSearchParams(location.search).get("interest");
+const interestField = document.querySelector("#interest");
+if (askedInterest && interestField) interestField.value = askedInterest;
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
+const submit = document.querySelector('#enquiry button[type="submit"]');
+if (submit) submit.disabled = false;

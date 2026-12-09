@@ -14,4 +14,4 @@ Confirm legal name, ABN, NDIS registration, building credentials, service areas,
 Submit sitemap.xml in Google Search Console and Bing Webmaster Tools; check indexing, canonical resolution, structured data and mobile performance. Ensure CDN/firewall allows intended search crawlers. Review Google Search Central AI guidance: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide . No special AI markup or llms.txt is necessary for Google. Monitor actual search positions, impressions, clicks and AI citations after indexing. No ranking is guaranteed.
 
 ## Content sources
-Official NDIS provider guide, SDA design standards and property finder are linked in the website. Review content before publishing and periodically afterwards. No artificial reviews, credentials, location pages or ranking promises.
+Official NDIS sources are linked on each service page. Review content before publishing and periodically afterwards. No artificial reviews, credentials, location pages or ranking promises.
