@@ -3,22 +3,9 @@
   "outputDirectory": "release",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/homes(.html)?", "destination": "/accessible-homes", "permanent": true },
     { "source": "/index", "destination": "/", "permanent": true },
-    {
-      "source": "/services.html",
-      "destination": "/services/",
-      "permanent": true
-    },
-    {
-      "source": "/:old(services/sda-accommodation|services/specialist-disability-accommodation|sda-accommodation)(.html)?",
-      "destination": "/services/",
-      "permanent": true
-    },
-    {
-      "source": "/accessible-construction(.html)?",
-      "destination": "/services/accessible-construction",
-      "permanent": true
-    }
+    { "source": "/services.html", "destination": "/services/", "permanent": true },
+    { "source": "/:old(homes|accessible-homes|privacy|accessibility)(.html)?", "destination": "/", "permanent": true },
+    { "source": "/:old(services/accessible-construction|accessible-construction|services/sda-accommodation|services/specialist-disability-accommodation|sda-accommodation)(.html)?", "destination": "/services/", "permanent": true }
   ]
 }

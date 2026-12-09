@@ -147,29 +147,14 @@ filters.forEach((btn) =>
     });
   }),
 );
-const rooms = {
-  entry:
-    "Consider step-free access and adequate space to enter and move through the home.",
-  living:
-    "Consider circulation space, furniture placement and accessible everyday activities.",
-  bedroom:
-    "Consider clear movement space, accessible storage and individual equipment requirements.",
-};
-const roomButtons = document.querySelectorAll("[data-room]");
-roomButtons.forEach((btn) =>
+// homepage 3D support ring
+const ringBtns = document.querySelectorAll("[data-face]");
+ringBtns.forEach((btn) =>
   btn.addEventListener("click", () => {
-    roomButtons.forEach((b) =>
-      b.setAttribute("aria-pressed", String(b === btn)),
-    );
-    document
-      .querySelectorAll("[data-zone]")
-      .forEach((z) =>
-        z.classList.toggle("active", z.dataset.zone === btn.dataset.room),
-      );
-    document.querySelector("#room-text").textContent = rooms[btn.dataset.room];
-    if (!reduced.matches)
-      document.querySelector("#model").style.transform =
-        `rotateX(54deg) rotateZ(${{ entry: -35, living: -15, bedroom: -55 }[btn.dataset.room]}deg)`;
+    ringBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    const n = +btn.dataset.face;
+    document.querySelector("#ring").style.setProperty("--r", n * -72 + "deg");
+    document.querySelector("#ring-text").textContent = btn.dataset.text;
   }),
 );
 document.querySelectorAll("[data-interest]").forEach((a) =>
@@ -208,5 +193,5 @@ if ("IntersectionObserver" in window && !reduced.matches) {
     (entries) => entries.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)),
     { threshold: 0.55 },
   );
-  document.querySelectorAll(".balance:not(.split)").forEach((b) => scaleObs.observe(b));
+  document.querySelectorAll(".balance:not(.bal-split)").forEach((b) => scaleObs.observe(b));
 }

@@ -27,7 +27,7 @@ def links(html,reldir):
     return re.sub(r'(href|src)="([^"]+)"',fix,html)
 skip={'release','.git','node_modules',out.name}
 for path in sorted(p for p in root.rglob('*.html') if not skip & set(p.relative_to(root).parts)):
-    rel=path.relative_to(root).as_posix();url=base+clean(rel);html=path.read_text(encoding='utf-8');image=base+'/assets/'+('hero.webp' if path.name=='index.html' else 'bedroom.webp' if path.name=='homes.html' else 'support.webp' if path.name=='accessible-construction.html' else 'logo.png')
+    rel=path.relative_to(root).as_posix();url=base+clean(rel);html=path.read_text(encoding='utf-8');image=base+'/assets/'+('hero.webp' if path.name=='index.html' else 'support.webp')
     def schema(m):
         obj=json.loads(m.group(1))
         def walk(x):
